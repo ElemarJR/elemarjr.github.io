@@ -160,11 +160,11 @@ h1 { margin: clamp(34px, 4vw, 64px) 0 clamp(30px, 3.5vw, 52px); }
 h1 span { color: #538aff; }
 .projetos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 30px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 24px);
 }
 .cartao {
-  --pad: clamp(18px, 2vw, 30px);
+  --pad: clamp(18px, 1.45vw, 23px);
   display: flex;
   flex-direction: column;
   background: linear-gradient(160deg, #112561, #091438);
@@ -198,7 +198,7 @@ small { margin: var(--pad) var(--pad) 14px; font-size: 11px; letter-spacing: .14
 small:before { width: 25px; }
 h2 {
   margin: 0 var(--pad);
-  font-size: clamp(23px, 2.22vw, 33px);
+  font-size: clamp(22px, 1.72vw, 26px);
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -.045em;
@@ -269,7 +269,13 @@ footer {
 .social a { display: grid; place-items: center; width: 32px; height: 40px; }
 .social svg { width: 21px; height: 21px; }
 footer a:hover { color: white; }
-@media (max-width: 900px) {
+@media (min-width: 701px) and (max-width: 1199px) {
+  body { width: min(90%, 940px); }
+  .projetos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  h2 { font-size: clamp(24px, 3vw, 30px); }
+  .cartao { --pad: 22px; }
+}
+@media (max-width: 700px) {
   body { width: min(90%, 580px); }
   .projetos { grid-template-columns: 1fr; gap: 26px; }
   .cartao { --pad: 23px; }
