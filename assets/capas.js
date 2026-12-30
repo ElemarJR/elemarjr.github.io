@@ -53,17 +53,6 @@ for (const cartao of cartoes) {
   });
 }
 
-// A aba acompanha a seção que está na tela.
-const abas = [...document.querySelectorAll('.abas a[href^="#"]')];
-const codigo = document.querySelector('#codigo');
-function marcar() {
-  const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-  const n = fim || codigo.getBoundingClientRect().top < innerHeight * .45 ? 1 : 0;
-  abas.forEach((a, i) => (i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-}
-addEventListener('scroll', marcar, { passive: true });
-marcar();
-
 // Os quadrados acendem por onde o ponteiro passa.
 document.querySelector('#graf').addEventListener('pointerover', e => {
   if (reduzir.matches || e.target.tagName !== 'rect') return;
@@ -91,11 +80,10 @@ function aplicar({ repos, seguidores }) {
   for (const el of document.querySelectorAll('[data-repo]')) {
     const r = repos[el.dataset.repo];
     if (!r) continue;
-    const est = el.querySelector('.est'), fk = el.querySelector('.fk'), t = el.querySelector('time'), l = el.querySelector('.lang');
+    const est = el.querySelector('.est'), t = el.querySelector('time'), l = el.querySelector('.lang');
     est.hidden = !r.e;
     est.querySelector('span').textContent = milhar(r.e);
     est.title = 'estrelas';
-    if (fk) fk.querySelector('span').textContent = milhar(r.f);
     if (t) t.dateTime = r.d;
     if (r.l) { l.dataset.l = r.l; l.querySelector('span').textContent = r.l; }
   }
@@ -112,7 +100,7 @@ function aplicar({ repos, seguidores }) {
     const pega = u => fetch('https://api.github.com/users/ElemarJR' + u).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
     const [lista, eu] = await Promise.all([pega('/repos?per_page=100&sort=pushed'), pega('')]);
     const g = { em: Date.now(), seguidores: eu.followers, repos: {} };
-    for (const r of lista) g.repos[r.name] = { e: r.stargazers_count, f: r.forks_count, d: r.pushed_at, l: r.language };
+    for (const r of lista) g.repos[r.name] = { e: r.stargazers_count, d: r.pushed_at, l: r.language };
     aplicar(g);
     try { localStorage.setItem(chave, JSON.stringify(g)); } catch {}
   } catch {}
