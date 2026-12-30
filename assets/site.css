@@ -47,7 +47,7 @@ em, i { font-style: normal; }
 .abas i { padding: 0 7px; border-radius: 99px; background: #2f3742; font: 600 12px/20px Jakarta; }
 .abas a:focus-visible { outline-offset: -3px; }
 
-.bt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--borda); border-radius: 8px; background: #212830; font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--borda); border-radius: 8px; background: #212830; font-size: 14.5px; font-weight: 700; line-height: 1.2; text-align: center; }
 .bt:hover { background: #2d3540; border-color: #656c76; }
 .verde { background: #238636; border-color: #3d9a50; color: #fff; }
 .verde:hover { background: #2a7f3a; border-color: #5bb56e; }
@@ -135,6 +135,7 @@ footer a:hover { color: #fff; }
   .cartao.p:last-child { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
   .cartao.p:last-child > header { grid-column: 1 / -1; }
   .cartao.p:last-child .miniatura { aspect-ratio: auto; }
+  .cartao.p:last-child .capa { width: 230%; left: -65%; }
   .cartao.p:last-child .arte { border-radius: 0 0 0 11px; }
   .g .acoes { flex-direction: column; }
 }
